@@ -1,0 +1,63 @@
+Objective: Improve the existing game titled “We Need the Surface” into a fully polished, immersive experience with proper storytelling, intuitive mechanics, level design, and a satisfying ending. Keep the core theme intact.
+
+Theme & Setting:
+
+Post-apocalyptic Earth, where the surface has become uninhabitable due to environmental collapse, war, or unknown catastrophe.
+
+The player navigates underground tunnels, abandoned cities, or hazardous zones, trying to reach the surface.
+
+Atmosphere should evoke tension, mystery, and hope—dark, moody environments with occasional light for guidance.
+
+Storytelling:
+
+Implement a multi-layered narrative with at least three levels of story depth:
+
+Immediate Goal: Player must survive and solve puzzles to reach safe zones.
+
+Mid-Level Story: Discover logs, NPCs, or environmental clues that hint at the world’s collapse.
+
+Overarching Story: Reveal the truth about why the surface is dangerous and what the player’s mission ultimately means for humanity.
+
+Include hints and subtle clues to guide the player to the next stage without feeling forced.
+
+Game Mechanics:
+
+Make controls intuitive and responsive.
+
+Include puzzles, exploration, resource management, and stealth or combat mechanics that fit the story.
+
+Introduce gradual difficulty progression with new mechanics per level.
+
+Rewards for exploration and solving puzzles (unlocking lore, tools, or shortcuts).
+
+Levels:
+
+Minimum three levels or stages, each with a distinct environment, challenges, and visual tone.
+
+Level progression should feel natural, with environmental storytelling and escalating stakes.
+
+Atmosphere & Immersion:
+
+Visuals, sounds, and lighting should reinforce tension, mystery, and survival.
+
+Use ambient audio cues, subtle music, and environmental sounds to guide players.
+
+Include moments of relief or hope to balance tension.
+
+Ending:
+
+Provide a satisfying and meaningful conclusion that ties the narrative together.
+
+Optionally include multiple endings depending on player choices or exploration success.
+
+Additional Instructions:
+
+Keep the core gameplay from the existing version but enhance it for intuitiveness, depth, and polish.
+
+Ensure story and mechanics integrate seamlessly.
+
+Add subtle hints to help players progress without breaking immersion.
+
+Prioritize fun, immersion, clarity, and replayability.
+
+Output: Generate a detailed improvement plan first (story, levels, mechanics, atmosphere, ending), and then produce the actual game code with these improvements implemented.
