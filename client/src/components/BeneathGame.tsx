@@ -12,6 +12,7 @@ interface Platform extends Rect {
   moveRange?: number;
   moveOrigin?: number;
   crumble?: number;
+  isLit?: boolean; // New: Lighting system
 }
 
 interface Collectible {
@@ -111,7 +112,7 @@ function buildLevel(idx: number): Level {
       { x: 2010, y: 350, w: 160, h: 30, type: "vent" },
       { x: 2220, y: 300, w: 300, h: 40, type: "industrial" },
       { x: 2580, y: 250, w: 200, h: 30, type: "industrial" },
-      { x: 0, y: 700, w: 2800, h: 40, type: "industrial" },
+      // Removed floor to allow falling death
     ];
     const collectibles: Collectible[] = [
       { x: 100, y: 510, radius: 14, collected: false, storyIndex: 0, glowPhase: 0, type: "log" },
@@ -145,33 +146,29 @@ function buildLevel(idx: number): Level {
   if (idx === 1) {
     const platforms: Platform[] = [
       { x: 0, y: 580, w: 360, h: 40, type: "stone" },
-      { x: 410, y: 510, w: 150, h: 30, type: "industrial" },
-      { x: 610, y: 440, w: 130, h: 30, type: "crumbling", crumble: 0 },
-      { x: 790, y: 370, w: 170, h: 30, type: "industrial" },
-      { x: 1010, y: 310, w: 100, h: 30, type: "moving", moveDir: 1, moveRange: 100, moveOrigin: 1010 },
-      { x: 1160, y: 260, w: 140, h: 30, type: "industrial" },
-      { x: 1350, y: 350, w: 120, h: 30, type: "crumbling", crumble: 0 },
-      { x: 1520, y: 290, w: 160, h: 30, type: "stone" },
-      { x: 1730, y: 220, w: 140, h: 30, type: "moving", moveDir: -1, moveRange: 90, moveOrigin: 1730 },
-      { x: 1920, y: 280, w: 180, h: 30, type: "stone" },
-      { x: 2150, y: 340, w: 130, h: 30, type: "industrial" },
-      { x: 2330, y: 260, w: 200, h: 30, type: "stone" },
-      { x: 2580, y: 200, w: 200, h: 30, type: "industrial" },
-      { x: 0, y: 720, w: 2800, h: 40, type: "industrial" },
+      { x: 410, y: 450, w: 100, h: 20, type: "industrial" },
+      { x: 550, y: 350, w: 80, h: 20, type: "moving", moveDir: 1, moveRange: 150, moveOrigin: 550 },
+      { x: 850, y: 420, w: 100, h: 20, type: "crumbling", crumble: 0 },
+      { x: 1100, y: 300, w: 120, h: 20, type: "industrial" },
+      { x: 1300, y: 220, w: 60, h: 20, type: "moving", moveDir: -1, moveRange: 100, moveOrigin: 1300 },
+      { x: 1500, y: 350, w: 100, h: 20, type: "crumbling", crumble: 0 },
+      { x: 1750, y: 280, w: 140, h: 20, type: "industrial" },
+      { x: 2000, y: 200, w: 80, h: 20, type: "moving", moveDir: 1, moveRange: 120, moveOrigin: 2000 },
+      { x: 2300, y: 250, w: 120, h: 30, type: "stone" },
+      { x: 2580, y: 180, w: 150, h: 30, type: "industrial" },
     ];
     const collectibles: Collectible[] = [
       { x: 80, y: 540, radius: 14, collected: false, storyIndex: 4, glowPhase: 0, type: "log" },
-      { x: 840, y: 330, radius: 14, collected: false, storyIndex: 5, glowPhase: 0.7, type: "log" },
-      { x: 1220, y: 220, radius: 14, collected: false, storyIndex: 6, glowPhase: 1.4, type: "log" },
-      { x: 1970, y: 240, radius: 14, collected: false, storyIndex: 7, glowPhase: 2.1, type: "log" },
+      { x: 590, y: 310, radius: 14, collected: false, storyIndex: 5, glowPhase: 0.7, type: "log" },
+      { x: 1330, y: 180, radius: 14, collected: false, storyIndex: 6, glowPhase: 1.4, type: "log" },
+      { x: 2040, y: 160, radius: 14, collected: false, storyIndex: 7, glowPhase: 2.1, type: "log" },
     ];
     const enemies: Enemy[] = [
-      { x: 430, y: 470, w: 32, h: 44, dir: 1, speed: 2.0, patrolLeft: 415, patrolRight: 545, vy: 0, onGround: true, opacity: 0.9, type: "drone" },
-      { x: 810, y: 330, w: 32, h: 44, dir: -1, speed: 2.2, patrolLeft: 800, patrolRight: 950, vy: 0, onGround: true, opacity: 0.9, type: "drone" },
-      { x: 1530, y: 250, w: 32, h: 44, dir: 1, speed: 2.5, patrolLeft: 1525, patrolRight: 1660, vy: 0, onGround: true, opacity: 0.9, type: "drone" },
-      { x: 2160, y: 300, w: 32, h: 44, dir: -1, speed: 1.8, patrolLeft: 2150, patrolRight: 2310, vy: 0, onGround: true, opacity: 0.9, type: "drone" },
+      { x: 430, y: 410, w: 32, h: 44, dir: 1, speed: 2.8, patrolLeft: 410, patrolRight: 510, vy: 0, onGround: true, opacity: 0.9, type: "drone" },
+      { x: 1120, y: 260, w: 32, h: 44, dir: -1, speed: 3.2, patrolLeft: 1100, patrolRight: 1220, vy: 0, onGround: true, opacity: 0.9, type: "drone" },
+      { x: 1780, y: 240, w: 32, h: 44, dir: 1, speed: 3.5, patrolLeft: 1750, patrolRight: 1890, vy: 0, onGround: true, opacity: 0.9, type: "drone" },
     ];
-    const portal: Portal = { x: 2620, y: 130, w: 50, h: 65, active: false, phase: 0 };
+    const portal: Portal = { x: 2620, y: 110, w: 50, h: 65, active: false, phase: 0 };
     const ambientParticles = Array.from({ length: 50 }, () => ({
       x: Math.random() * 2800, y: Math.random() * 740,
       vy: -(0.25 + Math.random() * 0.5),
@@ -179,46 +176,42 @@ function buildLevel(idx: number): Level {
       size: 1 + Math.random() * 2.5,
     }));
     return {
-      name: "The Buried City",
+      name: "The Deep Chasm",
       width: 2800, height: 760,
       spawnX: 60, spawnY: 510,
       platforms, collectibles, enemies, portal,
       bgColor: ["#020208", "#080814"],
       ambientParticles,
-      introDialogue: LEVEL_INTROS[1],
+      introDialogue: [
+        { speaker: "ELARA", text: "This sector... there's no solid ground. One slip and it's all over." },
+        { speaker: "ELARA", text: "I have to light my way through the dark." }
+      ],
       exitDialogue: LEVEL_EXITS[1],
     };
   }
   // Level 3
   const platforms: Platform[] = [
-    { x: 0, y: 600, w: 300, h: 40, type: "industrial" },
-    { x: 350, y: 530, w: 120, h: 30, type: "industrial" },
-    { x: 520, y: 460, w: 100, h: 30, type: "crumbling", crumble: 0 },
-    { x: 660, y: 390, w: 130, h: 30, type: "moving", moveDir: 1, moveRange: 80, moveOrigin: 660 },
-    { x: 840, y: 330, w: 120, h: 30, type: "industrial" },
-    { x: 1010, y: 270, w: 100, h: 30, type: "crumbling", crumble: 0 },
-    { x: 1160, y: 210, w: 140, h: 30, type: "industrial" },
-    { x: 1350, y: 280, w: 110, h: 30, type: "moving", moveDir: -1, moveRange: 70, moveOrigin: 1350 },
-    { x: 1510, y: 210, w: 140, h: 30, type: "industrial" },
-    { x: 1700, y: 160, w: 120, h: 30, type: "crumbling", crumble: 0 },
-    { x: 1870, y: 220, w: 160, h: 30, type: "industrial" },
-    { x: 2080, y: 270, w: 120, h: 30, type: "industrial" },
-    { x: 2250, y: 200, w: 150, h: 30, type: "industrial" },
-    { x: 2450, y: 140, w: 200, h: 30, type: "industrial" },
-    { x: 0, y: 740, w: 2700, h: 40, type: "industrial" },
+    { x: 0, y: 600, w: 200, h: 40, type: "industrial" },
+    { x: 250, y: 500, w: 60, h: 20, type: "crumbling", crumble: 0 },
+    { x: 400, y: 400, w: 60, h: 20, type: "moving", moveDir: 1, moveRange: 100, moveOrigin: 400 },
+    { x: 600, y: 300, w: 60, h: 20, type: "crumbling", crumble: 0 },
+    { x: 800, y: 250, w: 50, h: 20, type: "industrial" },
+    { x: 1000, y: 350, w: 60, h: 20, type: "moving", moveDir: -1, moveRange: 120, moveOrigin: 1000 },
+    { x: 1250, y: 450, w: 50, h: 20, type: "crumbling", crumble: 0 },
+    { x: 1500, y: 300, w: 60, h: 20, type: "moving", moveDir: 1, moveRange: 150, moveOrigin: 1500 },
+    { x: 1800, y: 200, w: 50, h: 20, type: "industrial" },
+    { x: 2100, y: 150, w: 40, h: 20, type: "crumbling", crumble: 0 },
+    { x: 2400, y: 100, w: 200, h: 30, type: "industrial" },
   ];
   const collectibles: Collectible[] = [
     { x: 100, y: 560, radius: 14, collected: false, storyIndex: 8, glowPhase: 0, type: "log" },
-    { x: 870, y: 290, radius: 16, collected: false, storyIndex: 8, glowPhase: 0, type: "log" },
+    { x: 825, y: 210, radius: 16, collected: false, storyIndex: 8, glowPhase: 0, type: "log" },
   ];
   const enemies: Enemy[] = [
-    { x: 360, y: 490, w: 35, h: 48, dir: 1, speed: 2.5, patrolLeft: 355, patrolRight: 455, vy: 0, onGround: true, opacity: 0.95, type: "stalker" },
-    { x: 660, y: 350, w: 35, h: 48, dir: 1, speed: 2.8, patrolLeft: 655, patrolRight: 770, vy: 0, onGround: true, opacity: 0.95, type: "stalker" },
-    { x: 1010, y: 230, w: 35, h: 48, dir: -1, speed: 3.2, patrolLeft: 1005, patrolRight: 1095, vy: 0, onGround: true, opacity: 0.95, type: "stalker" },
-    { x: 1520, y: 170, w: 35, h: 48, dir: 1, speed: 3.0, patrolLeft: 1515, patrolRight: 1625, vy: 0, onGround: true, opacity: 0.95, type: "stalker" },
-    { x: 2260, y: 160, w: 35, h: 48, dir: -1, speed: 2.8, patrolLeft: 2255, patrolRight: 2380, vy: 0, onGround: true, opacity: 0.95, type: "stalker" },
+    { x: 400, y: 360, w: 35, h: 48, dir: 1, speed: 4.5, patrolLeft: 350, patrolRight: 550, vy: 0, onGround: true, opacity: 0.95, type: "stalker" },
+    { x: 1500, y: 260, w: 35, h: 48, dir: 1, speed: 5.2, patrolLeft: 1450, patrolRight: 1650, vy: 0, onGround: true, opacity: 0.95, type: "stalker" },
   ];
-  const portal: Portal = { x: 2480, y: 70, w: 55, h: 70, active: false, phase: 0 };
+  const portal: Portal = { x: 2450, y: 30, w: 55, h: 70, active: false, phase: 0 };
   const ambientParticles = Array.from({ length: 60 }, () => ({
     x: Math.random() * 2700, y: Math.random() * 760,
     vy: -(0.3 + Math.random() * 0.6),
@@ -226,13 +219,16 @@ function buildLevel(idx: number): Level {
     size: 1 + Math.random() * 3,
   }));
   return {
-    name: "The Final Seal",
+    name: "The Void Ascent",
     width: 2700, height: 780,
     spawnX: 60, spawnY: 540,
     platforms, collectibles, enemies, portal,
     bgColor: ["#000000", "#050510"],
     ambientParticles,
-    introDialogue: LEVEL_INTROS[2],
+    introDialogue: [
+      { speaker: "ELARA", text: "The final climb. I must illuminate every platform to find my way." },
+      { speaker: "VOICE", text: "Many have tried. None have seen the sun." }
+    ],
     exitDialogue: LEVEL_EXITS[2],
   };
 }
@@ -435,6 +431,7 @@ export default function BeneathGame() {
             g.player.y = plat.y - g.player.h;
             g.player.vy = 0;
             g.player.onGround = true;
+            plat.isLit = true; // New: Light up platform on touch
 
             if (plat.type === "crumbling" && plat.crumble !== undefined) {
               plat.crumble = Math.min(1, plat.crumble + 0.015);
@@ -494,11 +491,12 @@ export default function BeneathGame() {
       }
 
       // Portal
+      const allLit = g.level.platforms.every(p => p.isLit || p.w === 0);
       const allCollected = g.level.collectibles.every(c => c.collected);
-      g.level.portal.active = allCollected;
+      g.level.portal.active = allLit && allCollected;
       g.level.portal.phase += 0.05;
 
-      if (allCollected && 
+      if (allLit && allCollected && 
         rectCollide(g.player.x, g.player.y, g.player.w, g.player.h,
           g.level.portal.x, g.level.portal.y, g.level.portal.w, g.level.portal.h)) {
         
@@ -563,43 +561,49 @@ export default function BeneathGame() {
       const x = plat.x - cx;
       const y = plat.y - cy;
       const crumbleFactor = plat.crumble ?? 0;
+      const isLit = plat.isLit;
 
       if (plat.type === "industrial") {
-        ctx.fillStyle = "#1a1a24";
+        ctx.fillStyle = isLit ? "#2a2a44" : "#1a1a24";
         ctx.fillRect(x, y, plat.w, plat.h);
-        ctx.fillStyle = "#2a2a34";
+        ctx.fillStyle = isLit ? "#4a4a64" : "#2a2a34";
         ctx.fillRect(x, y, plat.w, 4);
+        if (isLit) {
+          ctx.shadowBlur = 15;
+          ctx.shadowColor = "rgba(100, 149, 237, 0.5)";
+        }
         // Metal grating texture
         ctx.strokeStyle = "rgba(255,255,255,0.05)";
         ctx.lineWidth = 1;
         for (let i = 0; i < plat.w; i += 10) {
           ctx.beginPath(); ctx.moveTo(x + i, y); ctx.lineTo(x + i, y + plat.h); ctx.stroke();
         }
+        ctx.shadowBlur = 0;
       } else if (plat.type === "vent") {
-        ctx.fillStyle = "#2a2a3a";
+        ctx.fillStyle = isLit ? "#334" : "#2a2a3a";
         ctx.fillRect(x, y, plat.w, plat.h);
-        ctx.fillStyle = "#3a3a4e";
+        ctx.fillStyle = isLit ? "#445" : "#3a3a4e";
         ctx.fillRect(x, y, plat.w, 4);
         // Blue glowing vents
-        ctx.fillStyle = "rgba(0,180,255,0.1)";
+        ctx.fillStyle = isLit ? "rgba(0,180,255,0.4)" : "rgba(0,180,255,0.1)";
         ctx.fillRect(x + 5, y + 6, plat.w - 10, plat.h - 12);
       } else if (plat.type === "moving") {
-        ctx.fillStyle = "#3a2860";
+        ctx.fillStyle = isLit ? "#4a3870" : "#3a2860";
         ctx.fillRect(x, y, plat.w, plat.h);
-        ctx.fillStyle = "#5a3a8a";
+        ctx.fillStyle = isLit ? "#6a4a9a" : "#5a3a8a";
         ctx.fillRect(x, y, plat.w, 4);
-        ctx.fillStyle = "rgba(160,100,255,0.3)";
+        ctx.fillStyle = isLit ? "rgba(160,100,255,0.6)" : "rgba(160,100,255,0.3)";
         ctx.fillRect(x, y, plat.w, 3);
       } else if (plat.type === "crumbling") {
         const alpha = 1 - crumbleFactor * 0.7;
         ctx.globalAlpha = alpha;
-        ctx.fillStyle = "#3a2a1a";
+        ctx.fillStyle = isLit ? "#4a3a2a" : "#3a2a1a";
         ctx.fillRect(x, y, plat.w, plat.h);
-        ctx.fillStyle = "#5a4a2a";
+        ctx.fillStyle = isLit ? "#6a5a3a" : "#5a4a2a";
         ctx.fillRect(x, y, plat.w, 5);
         ctx.globalAlpha = 1;
       } else {
-        ctx.fillStyle = "#2a2a3a";
+        ctx.fillStyle = isLit ? "#3a3a4a" : "#2a2a3a";
         ctx.fillRect(x, y, plat.w, plat.h);
       }
     }
