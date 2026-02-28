@@ -457,16 +457,22 @@ export default function BeneathGame() {
       // Fall death
       if (g.player.y > g.level.height + 100) {
         g.lives--;
+        g.player.hitFlash = 40;
         setLives(g.lives);
         if (g.lives <= 0) {
           stateRef.current = "gameOver";
           setGameState("gameOver");
         } else {
+          // Reset position to spawn
           g.player.x = g.level.spawnX;
           g.player.y = g.level.spawnY;
           g.player.vx = 0;
           g.player.vy = 0;
           g.invincible = 90;
+          
+          // Ensure we are in playing state
+          stateRef.current = "playing";
+          setGameState("playing");
         }
         return;
       }
@@ -492,20 +498,23 @@ export default function BeneathGame() {
       g.level.portal.active = allCollected;
       g.level.portal.phase += 0.05;
 
-      if (allCollected && !g.exitDialogueDone &&
+      if (allCollected && 
         rectCollide(g.player.x, g.player.y, g.player.w, g.player.h,
           g.level.portal.x, g.level.portal.y, g.level.portal.w, g.level.portal.h)) {
-        g.exitDialogueDone = true;
-        const isLast = g.levelIdx >= 2;
-        openDialogue(g.level.exitDialogue, () => {
-          if (isLast) {
-            stateRef.current = "victory";
-            setGameState("victory");
-          } else {
-            startLevel(g.levelIdx + 1, g.lives);
-          }
-        });
-        return;
+        
+        if (!g.exitDialogueDone) {
+          g.exitDialogueDone = true;
+          const isLast = g.levelIdx >= 2;
+          openDialogue(g.level.exitDialogue, () => {
+            if (isLast) {
+              stateRef.current = "victory";
+              setGameState("victory");
+            } else {
+              startLevel(g.levelIdx + 1, g.lives);
+            }
+          });
+          return;
+        }
       }
 
       // Enemies
