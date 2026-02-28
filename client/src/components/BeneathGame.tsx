@@ -486,7 +486,6 @@ export default function BeneathGame() {
           setCollectedPages(prev => [...prev, pageText]);
           setLevelCollected(prev => prev + 1);
           setShowPage(pageText);
-          setTimeout(() => setShowPage(null), 3500);
         }
       }
 
@@ -793,9 +792,10 @@ export default function BeneathGame() {
         <div style={{ fontSize: 14 }}>LOGS: {levelCollected} / {levelTotal}</div>
       </div>
       {showPage && (
-        <div style={{ position: "absolute", bottom: 100, left: "50%", transform: "translateX(-50%)", background: "rgba(10,10,20,0.95)", border: "1px solid #484868", padding: "25px 40px", color: "#e8d8ff", maxWidth: 500, fontFamily: "serif", fontStyle: "italic", zIndex: 20 }}>
+        <div onClick={() => setShowPage(null)} style={{ position: "absolute", bottom: 100, left: "50%", transform: "translateX(-50%)", background: "rgba(10,10,20,0.95)", border: "1px solid #484868", padding: "25px 40px", color: "#e8d8ff", maxWidth: 500, fontFamily: "serif", fontStyle: "italic", zIndex: 20, cursor: "pointer" }}>
           <div style={{ fontSize: 10, letterSpacing: 4, color: "#8868b8", marginBottom: 10 }}>ARCHIVE RECOVERED</div>
           {showPage}
+          <div style={{ fontSize: 10, letterSpacing: 2, color: "#604880", marginTop: 15, textAlign: "center", fontStyle: "normal" }}>(Click to dismiss)</div>
         </div>
       )}
       {gameState === "dialogue" && dialogueLines.length > 0 && (
